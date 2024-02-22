@@ -1,5 +1,3 @@
-Easy Content Delivery Network was designed to preserve your workflow as much as possible.
-
 The general design flow of using EZ-CDN is as follows:
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/42ad9133-7b66-4f97-bd29-d8ff5ba2ce95)
