@@ -20,6 +20,8 @@ To get around this, you can deploy your app with only the minimal amount of UI a
 
 You can include a loading screen with a brief message informing the user that the rest of the app is being downloaded. By using a few of our included scripts (or by making some of your own), you can easily listen for events, plan for internet outages, and create a pleasant first-time user experience.
 
+EZ-CDN is being used to handle the assets in [Nestheads](https://nestheads.com/), an upcoming mobile game with tons of big, hand-drawn assets. The assets are downloaded during play to quickly get the user into the app.
+
 # Scenario 3: User Retention, Many Asset Sets
 
 Imagine you are designing a real estate app for multiple clients that will show off 3D floor plans in a web browser (WebGL). 
