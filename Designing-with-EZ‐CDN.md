@@ -248,9 +248,3 @@ There are some situations in which you may want to remove some cached assets and
 [AssetBundleData API Reference](https://splensoft.com/ezcdn/api-ref/class_splen_soft_1_1_asset_bundles_1_1_asset_bundle_data.html)
 
 [AssetBundleManager API Reference](https://splensoft.com/ezcdn/api-ref/class_splen_soft_1_1_asset_bundles_1_1_asset_bundle_manager.html)
-
-## Common Practices
-
-1. Instead of including all of your scenes in your build output, use our built-in SceneRequester component to fetch scenes on demand and automatically load them. This is by far the easiest way to save space in your final build and easily cache/reuse assets seamlessly between scenes (as long as everything is prefabbed)
-
-2. Only include a "loader" scene in your build to download and cache all assets on a first-time run. This is good for getting around [low app size rules, such as on the Google Play Store](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en#zippy=%2Cmaximum-size-limit)
