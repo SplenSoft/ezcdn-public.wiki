@@ -185,64 +185,54 @@ This time, there's no need to subscribe to the events in the editor.
 Instead, the code will handle all the work:
 
 ```csharp
-using SplenSoft.AssetBundles;
-using System.Collections;
-using UnityEngine;
-using UnityEngine.Networking;
-
-public class SampleTaskWorkflow : MonoBehaviour
+private IEnumerator Start()
 {
-    private IEnumerator Start()
+    // This launches an asynchronous request, but 
+    // now we've stored the task as a variable.
+    var task = GetComponent<AssetRequester>().GetAsset<GameObject>();
+
+    // Now we can wait until the task 
+    // is done getting the asset
+    yield return new WaitUntil(() => task.IsCompleted);
+
+    // Then we can handle the asset by 
+    // polling the Asset Bundle Manager
+    if (AssetIsValid())
     {
-        yield return new WaitUntil(() => AssetBundleManager.Initialized);
-
-        // This launches an asynchronous request, but 
-        // now we've stored the task as a variable.
-        var task = GetComponent<AssetRequester>().GetAsset<GameObject>();
-
-        // Now we can wait until the task 
-        // is done getting the asset
-        yield return new WaitUntil(() => task.IsCompleted);
-
-        // Then we can handle the asset by 
-        // polling the Asset Bundle Manager
-        if (AssetIsValid())
-        {
-            // Time to fly, bird!
-            Instantiate(task.Result);
-        }
+        // Time to fly, bird!
+        Instantiate(task.Result);
     }
+}
 
-    public bool AssetIsValid()
+public bool AssetIsValid()
+{
+    string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
+
+    if (AssetBundleManager
+        .TryGetAssetRetrievalResult(assetBundleName, out var res))
     {
-        string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
-
-        if (AssetBundleManager
-            .TryGetAssetRetrievalResult(assetBundleName, out var res))
+        if (res.Result == UnityWebRequest.Result.ConnectionError)
         {
-            if (res.Result == UnityWebRequest.Result.ConnectionError)
-            {
-                // no internet connection? Display a message to the user
-            }
-            else if (res.Result == UnityWebRequest.Result.ProtocolError)
-            {
-                // malformed request. Time to troubleshoot
-                Debug.LogError(
-                    $"Asset request failed for {assetBundleName} " +
-                    $"with response code {res.ResponseCode}"
-                );
-            }
-
-            return res.Result == UnityWebRequest.Result.Success;
+            // no internet connection? Display a message to the user
         }
-        else
+        else if (res.Result == UnityWebRequest.Result.ProtocolError)
         {
-            // Something else went wrong
-            Debug.LogError($"Asset request failed. Check the console " +
-                "or enable Debug in the settings");
-
-            return false;
+            // malformed request. Time to troubleshoot
+            Debug.LogError(
+                $"Asset request failed for {assetBundleName} " +
+                $"with response code {res.ResponseCode}"
+            );
         }
+
+        return res.Result == UnityWebRequest.Result.Success;
+    }
+    else
+    {
+        // Something else went wrong
+        Debug.LogError($"Asset request failed. Check the console " +
+            "or enable Debug in the settings");
+
+        return false;
     }
 }
 ```
