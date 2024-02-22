@@ -61,6 +61,9 @@ You could do whatever you want on a failure. In the above example, we show some 
 What if this is a really important prefab that needs a loading screen?
 
 ```csharp
+public Image LoadingBar;
+public GameObject LoadingScreen;
+
 private IEnumerator Start()
 {
     var progress = new Progress<AssetRetrievalProgress>();
