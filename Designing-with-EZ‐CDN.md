@@ -13,7 +13,7 @@ Even more commonly, you could use EZ-CDN exclusively to manage additional, optio
 # The Basics
 
 The most basic usage of EZ-CDN is making a call to the Asset Bundle Manager to get an object.
-
+---
 ### AssetBundleReference and AssetBundleManager
 
 ```csharp
