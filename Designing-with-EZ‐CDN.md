@@ -16,7 +16,7 @@ Even more commonly, you could use EZ-CDN exclusively to manage additional, optio
 
 There are two common ways to approach the concept of asynchronous workflow.
 
-#### Events
+### Events
 
 _**Events**_ are occurrences in the code that you can listen to (called subscribing). Button presses, for example, are a commonly used Unity event.
 The EZ-CDN **Requester** components have events that fire when asset downloads complete (or fail) and when download progress updates (for loading bars).
