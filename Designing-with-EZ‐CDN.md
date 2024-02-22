@@ -31,16 +31,18 @@ Notice how two of the events have been assigned listeners in the editor, `Instan
 
 ```csharp
 using SplenSoft.AssetBundles;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Networking;
 
 public class SampleEventWorkflow : MonoBehaviour
 {
-    private void Start()
+    private IEnumerator Start()
     {
         // This launches an asynchronous request.
         // Since we subscribed to the two result events in the editor,
         // we will know when its done downloading
+        yield return new WaitUntil(() => AssetBundleManager.Initialized);
         GetComponent<AssetRequester>().GetAsset<GameObject>();
     }
 
