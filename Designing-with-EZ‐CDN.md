@@ -159,6 +159,16 @@ public class SampleTaskWorkflow : MonoBehaviour
 }
 ```
 
+# Asset management
+
+In advanced use cases, you might need to have more granular control over the assets. With EZ-CDN, assets are automatically catalogued and can be managed by making a call to `AssetBundleManager.TryGetAssetBundleData(string bundleName, out AssetBundleData data)`.
+
+## Flushing assets
+
+There are some situations in which you may want to remove some cached assets and bundles from memory. To do so, get the asset's data using `AssetBundleManager.TryGetAssetBundleData` and then call the `Flush()` method. This will unload the asset from memory, so the next time you want to retrieve that asset with `AssetBundleManager.GetAsset`, it will download it or retrieve it from the cache.
+
+[AssetBundleData API Reference](https://splensoft.com/ezcdn/api-ref/class_splen_soft_1_1_asset_bundles_1_1_asset_bundle_data.html)
+[AssetBundleManager API Reference](https://splensoft.com/ezcdn/api-ref/class_splen_soft_1_1_asset_bundles_1_1_asset_bundle_manager.html)
 
 ## Common Practices
 
