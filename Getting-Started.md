@@ -56,3 +56,5 @@ The Unity CLI will now run in the background and set up your new buckets. Check 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/afc4da62-27a9-4cb8-91de-8de6059bc7b9)
 
 That's it! EZ-CDN is now set up and is ready to use in your game design. You can go back and modify these settings at any time.
+
+Next up: [Designing with EZ-CDN](https://github.com/SplenSoft/ezcdn-public/wiki/Designing-with-EZ%E2%80%90CDN)
