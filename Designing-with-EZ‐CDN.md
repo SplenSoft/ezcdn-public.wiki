@@ -4,6 +4,23 @@ The general design flow of using EZ-CDN is as follows:
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/42ad9133-7b66-4f97-bd29-d8ff5ba2ce95)
 
-Here are some common use cases:
-1. Only include a "main-menu" scene in your build and use a script or component, such as our built-in SceneRequester, to fetch gameplay scenes on demand
+The biggest takeaway from the above image is the concept of an **_asynchronous workflow_**: Assets are downloaded in the background while _**something else**_ happens in the foreground. Sometimes the "something else" is a loading screen, in the case of downloading scenes or essential assets that are required to progress. 
+
+Sometimes the "something else" is just normal gameplay. For example, maybe your game ships with lower quality textures to start and downloads higher quality textures during the gameplay, allowing the user to get to play time faster while assets download in the background.
+
+Or perhaps your game could ship with the "Level 1" scene included with the build, but it downloads additional levels (and their dependencies) slowly in the background, so they are ready to load by the time the player is ready to progress to a new scene.
+
+Even more commonly, you could use EZ-CDN exclusively to manage additional, optional downloadable content, such as cosmetic enhancements or bonus levels, so the user doesn't have to download them to enjoy the base experience.
+
+## Events and Tasks
+
+There are two common ways to approach the concept of asynchronous workflow.
+
+_**Events **_ are occurrences in the code that you can listen to (called subscribing). Button presses, for example, are a commonly used Unity event.
+The EZ-CDN **Requester** components have events that fire when asset downloads complete (or fail) and when download progress updates (for loading bars).
+
+## Common Practices
+
+1. Instead of including all of your scenes in your build output, use our built-in SceneRequester component to fetch scenes on demand and automatically load them. This is by far the easiest way to save space in your final build and easily cache/reuse assets seamlessly between scenes (as long as everything is prefabbed)
+
 2. Only include a "loader" scene in your build to download and cache all assets on a first-time run. This is good for getting around [low app size rules, such as on the Google Play Store](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en#zippy=%2Cmaximum-size-limit)
