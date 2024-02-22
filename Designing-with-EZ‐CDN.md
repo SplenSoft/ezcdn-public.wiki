@@ -21,12 +21,14 @@ The EZ-CDN **Requester** components have events that fire when asset downloads c
 
 Consider this Asset Requester game object in a sample scene:
 
+![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/850a80a1-a2e8-4160-9275-7d088f28b911)
+
 ```csharp
 using SplenSoft.AssetBundles;
 using UnityEngine;
 using UnityEngine.Networking;
 
-public class SampleScene_BirdInstantiator_EventWorkflow : MonoBehaviour
+public class SampleEventWorkflow : MonoBehaviour
 {
     private void Start()
     {
