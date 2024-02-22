@@ -12,11 +12,11 @@ Or perhaps your game could ship with the "Level 1" scene included with the build
 
 Even more commonly, you could use EZ-CDN exclusively to manage additional, optional downloadable content, such as cosmetic enhancements or bonus levels, so the user doesn't have to download them to enjoy the base experience.
 
-## Events and Tasks
+# Events and Tasks
 
 There are two common ways to approach the concept of asynchronous workflow.
 
-### Events
+## Events
 
 _**Events**_ are occurrences in the code that you can listen to (called subscribing). Button presses, for example, are a commonly used Unity event.
 The EZ-CDN **Requester** components have events that fire when asset downloads complete (or fail) and when download progress updates (for loading bars).
