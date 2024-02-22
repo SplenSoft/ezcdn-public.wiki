@@ -16,8 +16,67 @@ Even more commonly, you could use EZ-CDN exclusively to manage additional, optio
 
 There are two common ways to approach the concept of asynchronous workflow.
 
-_**Events **_ are occurrences in the code that you can listen to (called subscribing). Button presses, for example, are a commonly used Unity event.
+_**Events**_ are occurrences in the code that you can listen to (called subscribing). Button presses, for example, are a commonly used Unity event.
 The EZ-CDN **Requester** components have events that fire when asset downloads complete (or fail) and when download progress updates (for loading bars).
+
+Consider this Asset Requester game object in a sample scene:
+
+```csharp
+using SplenSoft.AssetBundles;
+using UnityEngine;
+using UnityEngine.Networking;
+
+public class SampleScene_BirdInstantiator_EventWorkflow : MonoBehaviour
+{
+    private void Start()
+    {
+        // This launches an asynchronous request.
+        // Since we subscribed to the two result events in the editor,
+        // we will know when its done downloading
+        GetComponent<AssetRequester>().GetAsset<GameObject>();
+    }
+
+    // Called automatically by the OnRetrievalSuccess event.
+    // We subscribed to the event in the editor
+    public void InstantiateBird()
+    {
+        var prefab = (GameObject)GetComponent<AssetRequester>().Asset;
+
+        // Time to fly, bird!
+        Instantiate(prefab);
+    }
+
+    // Called automatically by the OnRetrievalFailed event.
+    // We subscribed to the event in the editor
+    public void OnAssetRetrievalFailure(long responseCode)
+    {
+        string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
+
+        if (AssetBundleManager
+            .TryGetAssetRetrievalResult(assetBundleName, out var res))
+        {
+            if (res.Result == UnityWebRequest.Result.ConnectionError)
+            {
+                // no internet connection? Display a message to the user
+            }
+            else if (res.Result == UnityWebRequest.Result.ProtocolError) 
+            {
+                // malformed request. Time to troubleshoot
+                Debug.LogError(
+                    $"Asset request failed for {assetBundleName} " +
+                    $"with response code {responseCode}"
+                );
+            }
+        }
+        else
+        {
+            // Something else went wrong
+            Debug.LogError($"Asset request failed. Check the console " +
+                "or enable Debug in the settings");
+        }
+    }
+}
+```
 
 ## Common Practices
 
