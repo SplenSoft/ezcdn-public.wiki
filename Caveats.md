@@ -2,14 +2,14 @@ Easy Content Delivery Network is designed to be as simple as possible, but there
 
 1. **[Addressables](https://docs.unity3d.com/Packages/com.unity.addressables@0.8/manual/index.html) are not natively supported.** EZ-CDN does not use Addressables by default and has not been tested with them. In fact, EZ-CDN was designed to avoid complicated things like Addressables and replace it with a much simpler API with a far easier setup.
 
-2. **This plugin assumes it will name all of the asset bundles.** If you want to make your own asset bundles and still allow them to be packaged and uploaded by EZ-CDN, use the following naming convention: Append or include '**ezcdn_custom_name**' somewhere in your asset bundles' names. For example, you can name your asset bundle '**fluffybunny_ezcdn_custom_name**' and it will still include it in its processes.
+2. **This plugin assumes it will name all of the asset bundles.** If you want to make your own asset bundles and still allow them to be packaged and uploaded by EZ-CDN, use the following naming convention: Append or include '**ezcdn_custom**' somewhere in your asset bundles' names. For example, you can name your asset bundle '**fluffybunny_ezcdn_custom**' and it will still include it in its processes.
 
 3. **This plugin assumes one asset per asset bundle by default.** This is primarily for simplicity sake, even though it adds a small amount of overhead. If you're absolutely certain you want an asset bundle with multiple assets in it, you will need to name it with a custom name as described in caveat 2. You can still use EZ-CDN Asset Bundle Manager to download and cache the bundle, but you'll need to unpack it manually, like in the following code:
 
 ```csharp
 public IEnumerator GetAssets()
 {
-    string name = "fluffybunnies_ezcdn_custom_name";
+    string name = "fluffybunnies_ezcdn_custom";
 
     var task = AssetBundleManager.GetAssetBundle(name);
 
