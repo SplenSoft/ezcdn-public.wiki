@@ -14,6 +14,8 @@ Even more commonly, you could use EZ-CDN exclusively to manage additional, optio
 
 The most basic usage of EZ-CDN is making a call to the Asset Bundle Manager to get an object.
 
+### AssetBundleReference and AssetBundleManager
+
 ```csharp
 [AssetBundleReference(typeof(GameObject), "Prefab")]
 public string AssetBundleName;
@@ -33,6 +35,8 @@ Notice the `AssetBundleReference` attribute on the first line. This does some ma
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/502cf91a-5ca8-4765-9bfd-502a0f4b92fa)
 
 Yep, that looks like a normal GameObject field to the average user. In reality, it only stores (and generates if needed) the asset's asset bundle name so that the asset will not be included in the build.
+
+### Failure Handling
 
 Let's do that basic example again, but this time with some simple failure handling.
 
@@ -57,6 +61,8 @@ private IEnumerator Start()
 ```
 
 You could do whatever you want on a failure. In the above example, we show some notification to the user with a custom UI script.
+
+### Progress Tracking
 
 What if this is a really important prefab that needs a loading screen?
 
