@@ -125,60 +125,51 @@ The prefab 'Bird' will be handled automatically by EZ-CDN and deployed to Unity 
 Notice how two of the events have been assigned listeners in the editor, `InstantiateBird` and `OnAssetRetrievalFailure`. Those listeners are in the following script: 
 
 ```csharp
-using SplenSoft.AssetBundles;
-using System.Collections;
-using UnityEngine;
-using UnityEngine.Networking;
-
-public class SampleEventWorkflow : MonoBehaviour
+private void Start()
 {
-    private IEnumerator Start()
+    // This launches an asynchronous request.
+    // Since we subscribed to the two result events in the editor,
+    // we will know when its done downloading
+    GetComponent<AssetRequester>().GetAsset<GameObject>();
+}
+
+// Called automatically by the OnRetrievalSuccess event.
+// We subscribed to the event in the editor
+public void InstantiateBird()
+{
+    var prefab = (GameObject)GetComponent<AssetRequester>().Asset;
+
+    // Time to fly, bird!
+    Instantiate(prefab);
+}
+
+// Called automatically by the OnRetrievalFailed event.
+// We subscribed to the event in the editor
+public void OnAssetRetrievalFailure(long responseCode)
+{
+    string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
+
+    if (AssetBundleManager
+        .TryGetAssetRetrievalResult(assetBundleName, out var res))
     {
-        // This launches an asynchronous request.
-        // Since we subscribed to the two result events in the editor,
-        // we will know when its done downloading
-        yield return new WaitUntil(() => AssetBundleManager.Initialized);
-        GetComponent<AssetRequester>().GetAsset<GameObject>();
-    }
-
-    // Called automatically by the OnRetrievalSuccess event.
-    // We subscribed to the event in the editor
-    public void InstantiateBird()
-    {
-        var prefab = (GameObject)GetComponent<AssetRequester>().Asset;
-
-        // Time to fly, bird!
-        Instantiate(prefab);
-    }
-
-    // Called automatically by the OnRetrievalFailed event.
-    // We subscribed to the event in the editor
-    public void OnAssetRetrievalFailure(long responseCode)
-    {
-        string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
-
-        if (AssetBundleManager
-            .TryGetAssetRetrievalResult(assetBundleName, out var res))
+        if (res.Result == UnityWebRequest.Result.ConnectionError)
         {
-            if (res.Result == UnityWebRequest.Result.ConnectionError)
-            {
-                // no internet connection? Display a message to the user
-            }
-            else if (res.Result == UnityWebRequest.Result.ProtocolError) 
-            {
-                // malformed request. Time to troubleshoot
-                Debug.LogError(
-                    $"Asset request failed for {assetBundleName} " +
-                    $"with response code {responseCode}"
-                );
-            }
+            // no internet connection? Display a message to the user
         }
-        else
+        else if (res.Result == UnityWebRequest.Result.ProtocolError) 
         {
-            // Something else went wrong
-            Debug.LogError($"Asset request failed. Check the console " +
-                "or enable Debug in the settings");
+            // malformed request. Time to troubleshoot
+            Debug.LogError(
+                $"Asset request failed for {assetBundleName} " +
+                $"with response code {responseCode}"
+            );
         }
+    }
+    else
+    {
+        // Something else went wrong
+        Debug.LogError($"Asset request failed. Check the console " +
+            "or enable Debug in the settings");
     }
 }
 ```
