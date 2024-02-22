@@ -24,3 +24,4 @@ The best way to discover if changes to your app would break your asset bundles i
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/de78ca33-0dbe-4ac1-94af-e9961d15e21c)
 
+Simple open the settings at SplenSoft -> Asset Bundles -> Settings and increment the `Version` field. When you publish the new version of your app, it will automatically only download the asset bundles that were published under that version.
