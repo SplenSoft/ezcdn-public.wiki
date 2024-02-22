@@ -21,7 +21,7 @@ There are two common ways to approach the concept of asynchronous workflow.
 _**Events**_ are occurrences in the code that you can listen to (called subscribing). Button presses, for example, are a commonly used Unity event.
 The EZ-CDN **Requester** components have events that fire when asset downloads complete (or fail) and when download progress updates (for loading bars).
 
-Consider this Asset Requester game object in a sample scene:
+Consider this _**Asset Requester**_ game object in a sample scene:
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/850a80a1-a2e8-4160-9275-7d088f28b911)
 
