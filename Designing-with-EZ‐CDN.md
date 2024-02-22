@@ -1,5 +1,3 @@
-# Designing with EZ-CDN
-
 Easy Content Delivery Network was designed to not interrupt your workflow as much as possible.
 
 The general design flow of using EZ-CDN is as follows:
