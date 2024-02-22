@@ -27,7 +27,7 @@ Consider this Asset Requester game object in a sample scene:
 
 The prefab 'Bird' will be handled automatically by EZ-CDN and deployed to Unity Cloud Content Delivery when you use **SplenSoft** -> **Asset Bundles** -> **Build** in the editor. (When testing in the editor, by default, it will pull the asset from the editor's Asset Database. To test the CDN in the editor, disable the 'Use Editor Assets' checkbox in the settings.)
 
-Notice how two of the events have been assigned listeners in the editor. Those listeners are in the following script:
+Notice how two of the events have been assigned listeners in the editor, `InstantiateBird` and `OnAssetRetrievalFailure`. Those listeners are in the following script: 
 
 ```csharp
 using SplenSoft.AssetBundles;
