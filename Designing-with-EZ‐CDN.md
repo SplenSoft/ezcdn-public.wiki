@@ -10,6 +10,24 @@ Or perhaps your game could ship with the "Level 1" scene included with the build
 
 Even more commonly, you could use EZ-CDN exclusively to manage additional, optional downloadable content, such as cosmetic enhancements or bonus levels, so the user doesn't have to download them to enjoy the base experience.
 
+# The Basics
+
+The most basic usage of EZ-CDN is making a call to the Asset Bundle Manager to get an object.
+
+```csharp
+    [AssetBundleReference(typeof(GameObject), "Prefab")]
+    public string AssetBundleName;
+
+    private IEnumerator Start()
+    {
+        var task = AssetBundleManager.GetAsset<GameObject>(AssetBundleName);
+
+        yield return new WaitUntil(() => task.IsCompleted);
+
+        Instantiate(task.Result);
+    }
+```
+
 # Events and Tasks
 
 There are two common ways to approach the concept of asynchronous workflow.
