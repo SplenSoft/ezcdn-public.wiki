@@ -1,5 +1,3 @@
-## Getting Started
-
 You can [download the package on the Unity Asset Store](https://u3d.as/3eTj).
 
 Here's a video tutorial: 
