@@ -56,6 +56,45 @@ private IEnumerator Start()
 }
 ```
 
+You could do whatever you want on a failure. In the above example, we show some notification to the user with a custom UI script.
+
+What if this is a really important prefab that needs a loading screen?
+
+```csharp
+private IEnumerator Start()
+{
+    var progress = new Progress<AssetRetrievalProgress>();
+    progress.ProgressChanged += (_, prog) =>
+    {
+        LoadingBar.fillAmount = prog.Progress;
+
+        if (prog.Status == AssetRetrievalStatus.Done)
+        {
+            LoadingScreen.SetActive(false);
+        }
+    };
+
+    bool isFailure = false;
+    var task = AssetBundleManager.GetAsset<GameObject>(
+        AssetBundleName,
+        onFailure: result => isFailure = true,
+        progress: progress
+    );
+
+    yield return new WaitUntil(() => task.IsCompleted);
+
+    if (isFailure)
+    {
+        UI.ShowNotification("There's no internet! Connect and try again.");
+        return;
+    }
+    Instantiate(task.Result);
+}
+```
+The progress will automatically fill the loading bar as the bundle downloads and is unpacked.
+
+Now we have a very robust handling of this asset bundle. Very nice!
+
 # Events and Tasks
 
 There are two common ways to approach the concept of asynchronous workflow.
