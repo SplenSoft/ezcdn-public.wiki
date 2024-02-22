@@ -1,6 +1,6 @@
 The advantages and use cases of a content delivery network might not be obvious.
 
-Here are some scenarios:
+Here are some (of many) scenarios where a CDN is essential:
 
 # Scenario 1: User Retention, Many Asset Sets
 
