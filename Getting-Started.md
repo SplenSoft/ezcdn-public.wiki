@@ -55,6 +55,14 @@ The Unity CLI will now run in the background and set up your new buckets. Check 
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/afc4da62-27a9-4cb8-91de-8de6059bc7b9)
 
+### Assets
+
+You may have noticed that the bottom of the settings is loaded with a bunch of asset settings.
+
+![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/fde6c042-48c7-4185-b00f-f017cc5d1437)
+
+By default, this list includes the most common Unity assets. That means that these types of assets will automatically be bundled and uploaded to Unity CCD buckets when you use **SplenSoft** -> **Asset Bundles** -> **Build** in the menu. You can adjust this list as you see fit, but most users will not have to touch it.
+
 That's it! EZ-CDN is now set up and is ready to use in your game design. You can go back and modify these settings at any time.
 
 Next up: [Designing with EZ-CDN](https://github.com/SplenSoft/ezcdn-public/wiki/Designing-with-EZ%E2%80%90CDN)
