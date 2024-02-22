@@ -17,7 +17,7 @@ These changes that would affect prefab asset bundles that have a script attached
 
 ### Other breaking changes
 
-1. An animator gets new states or variables, and that animator (or any overrides) are included with an asset bundle (or prefab asset bundle)
+1. An animator gets new states or variables, and that animator (or any overrides) are included with an asset bundle (or referenced as a dependency in a prefab asset bundle)
 2. A non-asset-bundle prefab's structure changes dramatically, and variants of that prefab _are_ asset bundles
 
 The best way to discover if changes to your app would break your asset bundles is to publish a test version of your app without incrementing the asset bundle version in the EZ-CDN settings. If everything passes QA, you should be good to go. If you get errors or things are not working as expected, it's probably time to change the version number.
