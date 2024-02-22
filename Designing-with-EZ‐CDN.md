@@ -15,17 +15,17 @@ Even more commonly, you could use EZ-CDN exclusively to manage additional, optio
 The most basic usage of EZ-CDN is making a call to the Asset Bundle Manager to get an object.
 
 ```csharp
-    [AssetBundleReference(typeof(GameObject), "Prefab")]
-    public string AssetBundleName;
+[AssetBundleReference(typeof(GameObject), "Prefab")]
+public string AssetBundleName;
 
-    private IEnumerator Start()
-    {
-        var task = AssetBundleManager.GetAsset<GameObject>(AssetBundleName);
+private IEnumerator Start()
+{
+    var task = AssetBundleManager.GetAsset<GameObject>(AssetBundleName);
 
-        yield return new WaitUntil(() => task.IsCompleted);
+    yield return new WaitUntil(() => task.IsCompleted);
 
-        Instantiate(task.Result);
-    }
+    Instantiate(task.Result);
+}
 ```
 
 # Events and Tasks
