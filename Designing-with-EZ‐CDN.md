@@ -88,6 +88,80 @@ public class SampleEventWorkflow : MonoBehaviour
 }
 ```
 
+## Tasks
+
+Let's do the same thing again: This time, with a Task-based workflow.
+
+![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/6c092236-8894-48b5-8d2f-37a29243a7bc)
+
+This time, there's no need to subscribe to the events in the editor.
+
+Instead, the code will handle all the work:
+
+```csharp
+using SplenSoft.AssetBundles;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.Networking;
+
+public class SampleTaskWorkflow : MonoBehaviour
+{
+    private IEnumerator Start()
+    {
+        yield return new WaitUntil(() => AssetBundleManager.Initialized);
+
+        // This launches an asynchronous request, but 
+        // now we've stored the task as a variable.
+        var task = GetComponent<AssetRequester>().GetAsset<GameObject>();
+
+        // Now we can wait until the task 
+        // is done getting the asset
+        yield return new WaitUntil(() => task.IsCompleted);
+
+        // Then we can handle the asset by 
+        // polling the Asset Bundle Manager
+        if (AssetIsValid())
+        {
+            // Time to fly, bird!
+            Instantiate(task.Result);
+        }
+    }
+
+    public bool AssetIsValid()
+    {
+        string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
+
+        if (AssetBundleManager
+            .TryGetAssetRetrievalResult(assetBundleName, out var res))
+        {
+            if (res.Result == UnityWebRequest.Result.ConnectionError)
+            {
+                // no internet connection? Display a message to the user
+            }
+            else if (res.Result == UnityWebRequest.Result.ProtocolError)
+            {
+                // malformed request. Time to troubleshoot
+                Debug.LogError(
+                    $"Asset request failed for {assetBundleName} " +
+                    $"with response code {res.ResponseCode}"
+                );
+            }
+
+            return res.Result == UnityWebRequest.Result.Success;
+        }
+        else
+        {
+            // Something else went wrong
+            Debug.LogError($"Asset request failed. Check the console " +
+                "or enable Debug in the settings");
+
+            return false;
+        }
+    }
+}
+```
+
+
 ## Common Practices
 
 1. Instead of including all of your scenes in your build output, use our built-in SceneRequester component to fetch scenes on demand and automatically load them. This is by far the easiest way to save space in your final build and easily cache/reuse assets seamlessly between scenes (as long as everything is prefabbed)
