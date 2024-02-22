@@ -1,15 +1,3 @@
-The general design flow of using EZ-CDN is as follows:
-
-![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/42ad9133-7b66-4f97-bd29-d8ff5ba2ce95)
-
-The biggest takeaway from the above image is the concept of an **_asynchronous workflow_**: Assets are downloaded in the background while _**something else**_ happens in the foreground. Sometimes the "something else" is a loading screen, in the case of downloading scenes or essential assets that are required to progress. 
-
-Sometimes the "something else" is just normal gameplay. For example, maybe your game ships with lower quality textures to start and downloads higher quality textures during the gameplay, allowing the user to get to play time faster while assets download in the background.
-
-Or perhaps your game could ship with the "Level 1" scene included with the build, but it downloads additional levels (and their dependencies) slowly in the background, so they are ready to load by the time the player is ready to progress to a new scene.
-
-Even more commonly, you could use EZ-CDN exclusively to manage additional, optional downloadable content, such as cosmetic enhancements or bonus levels, so the user doesn't have to download them to enjoy the base experience.
-
 # The Basics
 
 The most basic usage of EZ-CDN is making a call to the Asset Bundle Manager to get an object.
@@ -103,6 +91,21 @@ private IEnumerator Start()
 The progress will automatically fill the loading bar as the bundle downloads and is unpacked.
 
 Now we have a very robust handling of this asset bundle. Very nice!
+
+# Asynchronous Design
+
+The general design flow of using EZ-CDN is as follows:
+
+![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/42ad9133-7b66-4f97-bd29-d8ff5ba2ce95)
+
+The biggest takeaway from the above image is the concept of an **_asynchronous workflow_**: Assets are downloaded in the background while _**something else**_ happens in the foreground. Sometimes the "something else" is a loading screen, in the case of downloading scenes or essential assets that are required to progress. 
+
+Sometimes the "something else" is just normal gameplay. For example, maybe your game ships with lower quality textures to start and downloads higher quality textures during the gameplay, allowing the user to get to play time faster while assets download in the background.
+
+Or perhaps your game could ship with the "Level 1" scene included with the build, but it downloads additional levels (and their dependencies) slowly in the background, so they are ready to load by the time the player is ready to progress to a new scene.
+
+Even more commonly, you could use EZ-CDN exclusively to manage additional, optional downloadable content, such as cosmetic enhancements or bonus levels, so the user doesn't have to download them to enjoy the base experience.
+
 
 # Events and Tasks
 
