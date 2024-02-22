@@ -25,7 +25,7 @@ Consider this Asset Requester game object in a sample scene:
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/850a80a1-a2e8-4160-9275-7d088f28b911)
 
-The prefab 'Bird' will be handled automatically by EZ-CDN and deployed to Unity Cloud Content Delivery when you use SplenSoft -> Asset Bundles -> Build in the editor. (When testing in the editor, by default, it will pull the asset from the editor's Asset Database. To test the CDN in the editor, disable the 'Use Editor Assets' checkbox in the settings.)
+The prefab 'Bird' will be handled automatically by EZ-CDN and deployed to Unity Cloud Content Delivery when you use **SplenSoft** -> **Asset Bundles** -> **Build** in the editor. (When testing in the editor, by default, it will pull the asset from the editor's Asset Database. To test the CDN in the editor, disable the 'Use Editor Assets' checkbox in the settings.)
 
 Notice how two of the events have been assigned listeners in the editor. Those listeners are in the following script:
 
