@@ -2,6 +2,10 @@
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/6c382e01-dc05-4138-ae9f-568662d1e4f4)
 
+This plugin automatically creates asset bundles and uploads them to Unity Cloud Content Delivery. You can then use some very small blocks of code and provided scripts to retrieve the assets, or get as technical as you want and create a full-fledged custom asset pipeline.
+
+EZ-CDN handles the tedium of API connections, client line interfaces and cataloging assets for you. Just design your prefabs, flesh out your scenes and let the plugin do all the heavy lifting.
+
 ### Here are some starting points:
 
 * [Why use EZ-CDN?](https://github.com/SplenSoft/ezcdn-public/wiki/Why-use-EZ%E2%80%90CDN%3F)
