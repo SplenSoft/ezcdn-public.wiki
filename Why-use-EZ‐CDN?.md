@@ -10,7 +10,7 @@ It is time consuming and costly to have to rebuild your game and republish it to
 
 This is where EZ-CDN comes in. You can update your assets in the editor, keeping your existing workflow intact, and update your users content with the click of a button. Everything is seamlessly handled by EZ-CDN, and your users will get the new content without interrupting their current play or requiring them to download a new version of the app.
 
-# Scenario 2: Mobile Memory Limitations
+# Scenario 2: Mobile Limitations
 
 Developing for mobile devices has a multitude of challenges to overcome, not the least of which is the restricted storage space and memory available to the device.
 
