@@ -28,6 +28,12 @@ private IEnumerator Start()
 }
 ```
 
+Notice the `AssetBundleReference` attribute on the first line. This does some magic to turn that `AssetBundleName` string field into a normal field of the specified type in the editor. Therefore, you treat the reference like a normal field when programming. Nice!
+
+![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/502cf91a-5ca8-4765-9bfd-502a0f4b92fa)
+
+Yep, that looks like a normal GameObject field to the average user. In reality, it only stores (and generates if needed) the asset's asset bundle name so that the asset will not be included in the build.
+
 # Events and Tasks
 
 There are two common ways to approach the concept of asynchronous workflow.
