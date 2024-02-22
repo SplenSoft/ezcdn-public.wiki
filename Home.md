@@ -1,4 +1,4 @@
-Welcome to the Easy Content Delivery Network wiki!
+## Welcome to the Easy Content Delivery Network wiki!
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/6c382e01-dc05-4138-ae9f-568662d1e4f4)
 
