@@ -34,6 +34,28 @@ Notice the `AssetBundleReference` attribute on the first line. This does some ma
 
 Yep, that looks like a normal GameObject field to the average user. In reality, it only stores (and generates if needed) the asset's asset bundle name so that the asset will not be included in the build.
 
+Let's do that basic example again, but this time with some simple failure handling.
+
+```csharp
+private IEnumerator Start()
+{
+    bool isFailure = false;
+    var task = AssetBundleManager.GetAsset<GameObject>(
+        AssetBundleName,
+        onFailure: result => isFailure = true
+    );
+
+    yield return new WaitUntil(() => task.IsCompleted);
+
+    if (isFailure)
+    {
+        UI.ShowNotification("There's no internet! Connect and try again.");
+        return;
+    }
+    Instantiate(task.Result);
+}
+```
+
 # Events and Tasks
 
 There are two common ways to approach the concept of asynchronous workflow.
