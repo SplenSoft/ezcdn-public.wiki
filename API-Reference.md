@@ -1,0 +1,1 @@
+The API Reference is hosted at [SplenSoft.com/ezcdn/api-ref/](https://splensoft.com/ezcdn/api-ref/)
