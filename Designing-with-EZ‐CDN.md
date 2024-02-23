@@ -223,6 +223,8 @@ public class SampleTaskWorkflow : MonoBehaviour
 }
 ```
 
+Both of these scripts are available in the sample pack included with the plugin, as well as a demo scene to test them!
+
 # Asset management
 
 In advanced use cases, you might need to have more granular control over the assets. With EZ-CDN, assets are automatically catalogued and can be managed by making a call to `AssetBundleManager.TryGetAssetBundleData(string bundleName, out AssetBundleData data)`.
