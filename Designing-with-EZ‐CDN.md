@@ -118,58 +118,36 @@ The EZ-CDN **Requester** components have events that fire when asset downloads c
 
 Consider this _**Asset Requester**_ game object in a sample scene:
 
-![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/850a80a1-a2e8-4160-9275-7d088f28b911)
+![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/c8cc12ca-5d6f-46e6-941d-6c427235bcb9)
 
 The prefab 'Bird' will be handled automatically by EZ-CDN and deployed to Unity Cloud Content Delivery when you use **SplenSoft** -> **Asset Bundles** -> **Build** in the editor. (When testing in the editor, by default, it will pull the asset from the editor's Asset Database. To test the CDN in the editor, disable the 'Use Editor Assets' checkbox in the settings.)
 
 Notice how two of the events have been assigned listeners in the editor, `InstantiateBird` and `OnAssetRetrievalFailure`. Those listeners are in the following script: 
 
 ```csharp
-private void Start()
+using SplenSoft.AssetBundles;
+using UnityEngine;
+
+// The sample event workflow involves much less code,
+// but you don't quite get as much control
+public class SampleEventWorkflow : MonoBehaviour
 {
     // This launches an asynchronous request.
-    // Since we subscribed to the two result events in the editor,
+    // Called by a button in the sample scene
+    // Since we subscribed to the two result events
+    // in the editor,
     // we will know when its done downloading
-    GetComponent<AssetRequester>().GetAsset<GameObject>();
-}
-
-// Called automatically by the OnRetrievalSuccess event.
-// We subscribed to the event in the editor
-public void InstantiateBird()
-{
-    var prefab = (GameObject)GetComponent<AssetRequester>().Asset;
-
-    // Time to fly, bird!
-    Instantiate(prefab);
-}
-
-// Called automatically by the OnRetrievalFailed event.
-// We subscribed to the event in the editor
-public void OnAssetRetrievalFailure(long responseCode)
-{
-    string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
-
-    if (AssetBundleManager
-        .TryGetAssetRetrievalResult(assetBundleName, out var res))
+    public void RequestAsset()
     {
-        if (res.Result == UnityWebRequest.Result.ConnectionError)
-        {
-            // no internet connection? Display a message to the user
-        }
-        else if (res.Result == UnityWebRequest.Result.ProtocolError) 
-        {
-            // malformed request. Time to troubleshoot
-            Debug.LogError(
-                $"Asset request failed for {assetBundleName} " +
-                $"with response code {responseCode}"
-            );
-        }
+        GetComponent<PrefabRequester>().GetAsset();
     }
-    else
+
+    // Called automatically by the OnRetrievalSuccess event.
+    // We subscribed to the event in the editor
+    public void InstantiateResult()
     {
-        // Something else went wrong
-        Debug.LogError($"Asset request failed. Check the console " +
-            "or enable Debug in the settings");
+        var prefab = GetComponent<PrefabRequester>().Asset;
+        Instantiate(prefab, transform.position, transform.rotation);
     }
 }
 ```
@@ -178,61 +156,69 @@ public void OnAssetRetrievalFailure(long responseCode)
 
 Let's do the same thing again: This time, with a Task-based workflow.
 
-![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/6c092236-8894-48b5-8d2f-37a29243a7bc)
+![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/2fe49e4d-2211-4f6a-b480-ebbe24b036ae)
 
 This time, there's no need to subscribe to the events in the editor.
 
 Instead, the code will handle all the work:
 
 ```csharp
-private IEnumerator Start()
+using SplenSoft.AssetBundles;
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.UI;
+
+// The sample task workflow involves more code, but you get more control
+// This one will change the color of the loading bar depending on
+// completion status
+public class SampleTaskWorkflow : MonoBehaviour
 {
-    // This launches an asynchronous request, but 
-    // now we've stored the task as a variable.
-    var task = GetComponent<AssetRequester>().GetAsset<GameObject>();
+    bool _taskRunning;
 
-    // Now we can wait until the task 
-    // is done getting the asset
-    yield return new WaitUntil(() => task.IsCompleted);
+    public Image LoadingBar;
+    public Text TextNotification;
 
-    // Then we can handle the asset by 
-    // polling the Asset Bundle Manager
-    if (AssetIsValid())
+    public async void RequestAsset()
     {
-        // Time to fly, bird!
-        Instantiate(task.Result);
-    }
-}
+        if (_taskRunning) return;
+        _taskRunning = true;
 
-public bool AssetIsValid()
-{
-    string assetBundleName = GetComponent<AssetRequester>().AssetBundleName;
-
-    if (AssetBundleManager
-        .TryGetAssetRetrievalResult(assetBundleName, out var res))
-    {
-        if (res.Result == UnityWebRequest.Result.ConnectionError)
+        bool failed = false;
+        // instead of handling the progress via event, we will
+        // do so via code
+        var progress = new Progress<AssetRetrievalProgress>();
+        progress.ProgressChanged += (_, p) => 
         {
-            // no internet connection? Display a message to the user
-        }
-        else if (res.Result == UnityWebRequest.Result.ProtocolError)
+            LoadingBar.fillAmount = p.Progress;
+        };
+        // This launches an asynchronous request, but 
+        // now we've stored the task as a variable.
+        var task = GetComponent<PrefabRequester>().GetAsset(
+            progress: progress,
+            onFailure: _ => failed = true
+        );
+
+        await task;
+        if (!Application.isPlaying) return;
+
+        // instead of handling failure via event, we will do so via code
+        if (failed)
         {
-            // malformed request. Time to troubleshoot
-            Debug.LogError(
-                $"Asset request failed for {assetBundleName} " +
-                $"with response code {res.ResponseCode}"
-            );
+            LoadingBar.color = Color.red;
+
+            TextNotification.text = "Something went wrong when " +
+                "downloading Cube (Task workflow)!";
+
+            return;
         }
 
-        return res.Result == UnityWebRequest.Result.Success;
-    }
-    else
-    {
-        // Something else went wrong
-        Debug.LogError($"Asset request failed. Check the console " +
-            "or enable Debug in the settings");
+        Instantiate(task.Result, transform.position, transform.rotation);
+        _taskRunning = false;
+        LoadingBar.color = Color.blue;
 
-        return false;
+        TextNotification.text = "Downloaded cube " +
+            "(Task workflow) successfully!";
     }
 }
 ```
