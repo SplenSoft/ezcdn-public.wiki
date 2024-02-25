@@ -1,6 +1,12 @@
 # The Basics
 
+Once you are ready to push your asset bundles to the Unity CDN, go to **Tools** -> **Easy CDN** -> **Build**.
 
+Check the platforms you want to publish for (including your editor platform if you want to test there). This process will crate a folder called AssetBundles in the project root and store the built assets into subfolders divided by build environment. After that, EZ-CDN will use the Unity CLI to sync the contents of those folders with the buckets you specified in the **settings**.
+
+If you check the **Clean Build** option, it will delete the contents of the /AssetBundles folder in the project root before building. This ensures that old assets are not re-uploaded to the server. It's recommended to do a clean build before a major version update.
+
+If you want to test your live assets in the editor, uncheck the **Use Editor Assets** box in the Settings. You may want to clear your cache as well by going to **Tools** -> **Easy CDN** -> **Clear Cache**. Keep in mind that the Unity CDN may not immediately return the updated asset bundles. It may take a few minutes for the cloud to recognize and process the updates.
 
 # Version Control
 
