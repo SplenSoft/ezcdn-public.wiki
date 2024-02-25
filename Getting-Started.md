@@ -9,8 +9,8 @@ If you've already set up Unity Services with CCD in your project, you can skip t
 
 ### Install the package and configure
 * [Get the package from the Unity Asset Store](https://u3d.as/3eTj) and install it into your project. If you need help with this, refer to the [official documentation](https://docs.unity3d.com/Manual/AssetPackagesPurchase.html)
-* If you've installed the package correctly, there will be a new Menu at the top of the screen called SplenSoft, if it wasn't there already
-* Using that menu, navigate to SplenSoft -> AssetBundles -> Settings
+* If you've installed the package correctly, there will be a new Menu at the top of the screen called **Tools**, if it wasn't there already
+* Using that menu, navigate to **Tools** -> **Easy CDN** -> **Settings**
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/a1cfb5d0-4cb6-4f86-877e-ec55f8d867ff)
 
@@ -61,7 +61,7 @@ You may have noticed that the bottom of the settings is loaded with a bunch of a
 
 ![image](https://github.com/SplenSoft/ezcdn-public/assets/4369778/fde6c042-48c7-4185-b00f-f017cc5d1437)
 
-By default, this list includes the most common Unity assets. That means that these types of assets will automatically be bundled and uploaded to Unity CCD buckets when you use **SplenSoft** -> **Asset Bundles** -> **Build** in the menu. You can adjust this list as you see fit, but most users will not have to touch it.
+By default, this list includes the most common Unity assets. That means that these types of assets will automatically be bundled and uploaded to Unity CCD buckets when you use **Tools** -> **Easy CDN** -> **Build** in the menu. You can adjust this list as you see fit, but most users will not have to touch it.
 
 That's it! EZ-CDN is now set up and is ready to use in your game design. You can go back and modify these settings at any time.
 
