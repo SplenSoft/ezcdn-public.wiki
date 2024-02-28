@@ -27,4 +27,4 @@ public IEnumerator GetAssets()
 }
 ```
 
-4. EZ-CDN creates and uses some folders for some operations. It will create a folder called **/AssetBundles** in the project root directory, and it will also create **/Assets/StreamingAssets/AssetBundles** if configured to do so. If you are already using these folders for some other reason, it is _**very strongly recommended that your move your files somewhere else**_ as EZ-CDN needs to regularly delete the entire contents of these folders and repopulate them.
+4. EZ-CDN creates and uses some folders for some operations. It will create a folder called **/AssetBundles** in the project root directory, and it will also create **/Assets/StreamingAssets/AssetBundles** if configured to do so. If you are already using these folders for some other reason, it is _**very strongly recommended to move your files somewhere else**_ as EZ-CDN needs to regularly delete the entire contents of these folders and repopulate them.
