@@ -11,5 +11,6 @@ EZ-CDN handles the tedium of API connections, client line interfaces and catalog
 * [Why use EZ-CDN?](https://github.com/SplenSoft/ezcdn-public/wiki/Why-use-EZ%E2%80%90CDN%3F)
 * [Getting Started](https://github.com/SplenSoft/ezcdn-public/wiki/Getting-Started)
 * [Designing with EZ-CDN](https://github.com/SplenSoft/ezcdn-public/wiki/Designing-with-EZ%E2%80%90CDN)
+* [Publishing](https://github.com/SplenSoft/ezcdn-public/wiki/Publishing)
 * [API Reference](https://github.com/SplenSoft/ezcdn-public/wiki/API-Reference)
 * [Limitations](https://github.com/SplenSoft/ezcdn-public/wiki/Limitations)
