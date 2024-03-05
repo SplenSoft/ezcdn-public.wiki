@@ -1,0 +1,36 @@
+# Asset Preprocessing
+
+You might want some special handling of assets before they are packaged. When you use **Tools** -> **Easy CDN** -> **Build** and start a build, the plugin will check for certain preprocessing methods before outputting the bundles.
+
+## IPreprocessAssetBundle
+
+You can attach the `IPreprocessAssetBundle` interface to a [ScriptableObject](https://docs.unity3d.com/Manual/class-ScriptableObject.html) or root-level component script for a prefab.
+
+```csharp
+[ManagedAsset]
+[CreateAssetMenu(
+    fileName = "BirdData", 
+    menuName = "ScriptableObjects/BirdData",
+    order = 1)]
+public class BirdData : ScriptableObject, IPreprocessAssetBundle
+```
+
+```csharp
+public partial class Bird : MonoBehaviour, IPreprocessAssetBundle
+```
+
+When doing so, you must implement the `OnPreprocessAssetBundle()` method:
+
+```csharp
+public void OnPreprocessAssetBundle()
+{
+    Debug.Log("Hello world! I'm a bird data!");
+}
+```
+
+```csharp
+public void OnPreprocessAssetBundle()
+{
+    Debug.Log("Hello world! I am a bird.");
+}
+```
