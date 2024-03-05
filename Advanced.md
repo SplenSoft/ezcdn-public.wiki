@@ -34,3 +34,36 @@ public void OnPreprocessAssetBundle()
     Debug.Log("Hello world! I am a bird.");
 }
 ```
+
+Typically you would use this to populate some serialized fields. For example, I might use this to get the asset bundle names for Bird prefabs and store them in BirdData.
+
+```csharp
+public void OnPreprocessAssetBundle()
+{
+#if UNITY_EDITOR
+    Debug.Log("Hello world! I'm a bird data!");
+
+    this.PrefabAssetBundleNames.Clear();
+
+    string[] assetGuids = AssetDatabase.FindAssets("t: prefab");
+
+    foreach (string guid in assetGuids) 
+    { 
+        string path = AssetDatabase.GUIDToAssetPath(guid);
+
+        var go = (GameObject)AssetDatabase
+            .LoadAssetAtPath(path, typeof(GameObject));
+
+        if (!go.GetComponent<Bird>()) 
+            continue;
+
+        if (!AssetBundleManager.TryGetAssetBundleName(go, out string assetBundleName))
+            continue;
+
+        this.PrefabAssetBundleNames.Add(assetBundleName);
+
+    }
+#endif
+}
+```
+
