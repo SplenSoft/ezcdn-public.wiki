@@ -67,3 +67,6 @@ public void OnPreprocessAssetBundle()
 }
 ```
 
+Note the UNITY_EDITOR constant to keep this code out of runtime, as UnityEditor classes do not exist at runtime.
+
+After this runs, EZ-CDN will automatically save the changes to this asset before packaging the AssetBundles.
