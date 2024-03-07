@@ -1,6 +1,6 @@
 # Asset Preprocessing
 
-You might want some special handling of assets before they are packaged. When you use **Tools** -> **Easy CDN** -> **Build** and start a build, the plugin will check for certain preprocessing methods before outputting the bundles.
+You might want some special handling of assets before they are packaged. When you use **Tools** -> **Easy CDN** -> **Build** or **Dry Run**, the plugin will check for certain preprocessing methods (before outputting the bundles, if building).
 
 ## IPreprocessAssetBundle
 
