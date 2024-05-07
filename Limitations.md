@@ -28,3 +28,5 @@ public IEnumerator GetAssets()
 ```
 
 4. EZ-CDN creates and uses some folders for some operations. It will create a folder called **/AssetBundles** in the project root directory, and it will also create **/Assets/StreamingAssets/AssetBundles** if configured to do so. If you are already using these folders for some other reason, it is _**very strongly recommended to move your files somewhere else**_ as EZ-CDN needs to regularly delete the entire contents of these folders and repopulate them.
+
+5. If you are stripping engine code from your project (a common scenario), there is a chance that Unity will strip out code that is only used by asset bundles that are not included with a build. This can and will cause "Class not produced" errors on runtime. If this happens, you'll need to include a link.xml file in your Assets folder that tells Unity to always include certain classes. For more information, check out the [Unity Linker documentation](https://docs.unity3d.com/Manual/unity-linker.html) and [the numbered class reference to debug the errors](https://docs.unity3d.com/Manual/ClassIDReference.html).
